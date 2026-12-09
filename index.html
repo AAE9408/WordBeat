@@ -790,7 +790,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     function updateHighlight() {
       const box = $("textInput");
       const layer = $("backdrop");
-      const span = shown && timerId === null ? spans[index] : null; // only while paused
+      const span = shown ? spans[index] : null; // always, while playing and paused
       layer.textContent = "";
       if (!span) return;
       layer.style.width = `${box.clientWidth + 2}px`; // match wrapping when there is a scrollbar
